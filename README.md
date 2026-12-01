@@ -1,13 +1,19 @@
-# THINKING ROOM - TRTT VOYAGE
+# Thinking Room — TRTT Voyage
 
-This is my thinking room.
-I think here, I plan here, I learn here.
+A static-export Next.js + Tailwind workspace for private-by-default thinking notes and a local project journal.
 
-My team: Diamond King + Muse.
-My rule: Never touch my main Blog. Blog1 is safe.
+## Stack
+- Next.js 15 App Router, React 19, Tailwind CSS 3, TypeScript
+- Static export to out/
 
-Blog theme backup: 1 time everyday.
-One Trigger = One Stage Only.
+## Local development
+Run npm install, then npm run dev. Use npm run build for a production static export.
 
-TRTT VOYAGE - From Vision to Global Brand!
-ONE TEAM. ONE VISION. ONE JOURNEY.
+## Privacy and project boundaries
+Journal entries use browser local storage on the current device. They are not synced to GitHub or a server. Clearing browser storage removes local entries.
+This repository is separate from the TRTT Voyage main blog. No Blogger theme, posts, DNS or production blog settings are changed by this project.
+
+## Related project
+[Mobile GitHub Trigger Console](https://github.com/TRTT-VOYAGE/Mobile-GitHub-Trigger-Console)
+
+TRTT Voyage — Explore Beyond. Discover Everything.
