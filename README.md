@@ -9,8 +9,9 @@ A static-export Next.js + Tailwind workspace for private-by-default thinking not
 ## Local development
 Run npm install, then npm run dev. Use npm run build for a production static export.
 
-## Privacy
+## Privacy and project boundaries
 Journal entries use browser local storage on the current device. They are not synced to GitHub or a server. Clearing browser storage removes local entries.
+This repository is separate from the TRTT Voyage main blog. No Blogger theme, posts, DNS or production blog settings are changed by this project.
 
 ## Related project
 [Mobile GitHub Trigger Console](https://github.com/TRTT-VOYAGE/Mobile-GitHub-Trigger-Console)
