@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-labelledby="title desc">
+<title id="title">Thinking Room — Privacy Boundary Map</title>
+<desc id="desc">Conceptual view of a local-first thinking workspace. Notes remain in browser local storage on the current device; GitHub holds application source only. No server sync is claimed.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#11152D"/><stop offset="1" stop-color="#0B0E1C"/></linearGradient><style>
+.h{font:700 32px Arial,sans-serif;fill:#fff}.sub{font:15px Arial,sans-serif;fill:#E98BAF;letter-spacing:2px}.box{fill:#151B38;stroke:#B77991;stroke-width:2}.box2{fill:#122338;stroke:#67E8F9;stroke-width:2}.t{font:700 19px Arial,sans-serif;fill:#fff}.s{font:14px Arial,sans-serif;fill:#CBD5E1}.line{stroke:#D6A542;stroke-width:3;fill:none;stroke-linecap:round}.muted{font:12px Arial,sans-serif;fill:#94A3B8}
+</style></defs>
+<rect width="1120" height="560" rx="26" fill="url(#bg)"/>
+<text x="58" y="66" class="sub">TRTT VOYAGE · LOCAL-FIRST WORKSPACE</text><text x="58" y="112" class="h">THINKING ROOM</text>
+<text x="58" y="142" class="s">A clear boundary between private notes and public source code</text>
+<rect x="64" y="205" width="285" height="150" rx="16" class="box"/>
+<text x="206" y="248" text-anchor="middle" class="t">PERSONAL NOTES</text><text x="206" y="281" text-anchor="middle" class="s">Ideas · Journal · Drafts</text><text x="206" y="309" text-anchor="middle" class="s">Private by default</text>
+<path d="M349 280 H420" class="line"/>
+<rect x="420" y="205" width="285" height="150" rx="16" class="box2"/>
+<text x="562" y="248" text-anchor="middle" class="t">CURRENT DEVICE</text><text x="562" y="281" text-anchor="middle" class="s">Browser local storage</text><text x="562" y="309" text-anchor="middle" class="s">No server sync claimed</text>
+<path d="M705 280 H776" class="line"/>
+<rect x="776" y="205" width="280" height="150" rx="16" class="box"/>
+<text x="916" y="248" text-anchor="middle" class="t">GITHUB SOURCE</text><text x="916" y="281" text-anchor="middle" class="s">Application code · Docs</text><text x="916" y="309" text-anchor="middle" class="s">Not the user's journal data</text>
+<rect x="150" y="405" width="820" height="72" rx="14" fill="#10182A" stroke="#D6A542" stroke-width="1.5"/>
+<text x="560" y="435" text-anchor="middle" class="t">PRIVACY BOUNDARY</text><text x="560" y="458" text-anchor="middle" class="s">Local entries are not uploaded to GitHub or a server by this documented design</text>
+<text x="58" y="526" class="muted">CONCEPTUAL DOCUMENTATION · VERIFY IMPLEMENTATION BEFORE CLAIMING DATA-PROTECTION GUARANTEES</text>
+</svg>
