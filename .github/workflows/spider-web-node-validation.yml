@@ -1,0 +1,74 @@
+name: Thinking Room — Spider Web and Static Build Validation
+
+on:
+  pull_request:
+    paths:
+      - ".github/TRTT-SPIDER-WEB-NODE.yml"
+      - "scripts/validate_spider_web_node.rb"
+      - "tests/fixtures/spider-web-node-valid.yml"
+      - "tests/fixtures/spider-web-node-invalid.yml"
+      - ".github/workflows/spider-web-node-validation.yml"
+      - "app/**"
+      - "src/**"
+      - "components/**"
+      - "package.json"
+      - "next.config.js"
+      - "tsconfig.json"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/TRTT-SPIDER-WEB-NODE.yml"
+      - "scripts/validate_spider_web_node.rb"
+      - "tests/fixtures/spider-web-node-valid.yml"
+      - "tests/fixtures/spider-web-node-invalid.yml"
+      - ".github/workflows/spider-web-node-validation.yml"
+      - "app/**"
+      - "src/**"
+      - "components/**"
+      - "package.json"
+      - "next.config.js"
+      - "tsconfig.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: thinking-room-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Node Manifest and Next.js Static Export
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Validate known-good manifest fixture
+        run: ruby scripts/validate_spider_web_node.rb tests/fixtures/spider-web-node-valid.yml
+      - name: Confirm invalid manifest is rejected
+        run: |
+          if ruby scripts/validate_spider_web_node.rb tests/fixtures/spider-web-node-invalid.yml; then
+            echo "::error::Invalid fixture unexpectedly passed validation"
+            exit 1
+          fi
+      - name: Validate repository node manifest when present
+        run: |
+          if [ -f .github/TRTT-SPIDER-WEB-NODE.yml ]; then
+            ruby scripts/validate_spider_web_node.rb .github/TRTT-SPIDER-WEB-NODE.yml
+          else
+            echo "::notice::Node manifest is proposed in a separate open PR; fixture validation passed."
+          fi
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install project dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build Next.js static export
+        run: npm run build
